@@ -128,7 +128,7 @@ def subdomains(hostname, tout, output, data, conf_path):
         if subs:
             print(f"{G}[+] {C}{name.ljust(15)}{W} : {len(subs)}")
         elif error is not None:
-            if error.startswith("API key not configured"):
+            if str(error).startswith("API key not configured"):
                 print(f"{Y}[!] {C}{name.ljust(15)}{W} : {error}")
             else:
                 print(f"{R}[-] {C}{name.ljust(15)}{W} : {error}")
