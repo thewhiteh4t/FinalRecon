@@ -3,6 +3,7 @@
 import asyncio
 import re
 import threading
+from urllib.parse import urljoin
 
 import bs4
 import requests
@@ -89,32 +90,7 @@ def crawler(target, protocol, netloc, output, data):
 
 
 def url_filter(target, link):
-    if all([link.startswith("/") is True, link.startswith("//") is False]):
-        ret_url = target + link
-        return ret_url
-
-    if link.startswith("//") is True:
-        ret_url = link.replace("//", "http://")
-        return ret_url
-
-    if all(
-        [
-            link.find("//") == -1,
-            link.find("../") == -1,
-            link.find("./") == -1,
-            link.find("http://") == -1,
-            link.find("https://") == -1,
-        ]
-    ):
-        ret_url = f"{target}/{link}"
-        return ret_url
-
-    if all([link.find("http://") == -1, link.find("https://") == -1]):
-        ret_url = link.replace("//", "http://")
-        ret_url = link.replace("../", f"{target}/")
-        ret_url = link.replace("./", f"{target}/")
-        return ret_url
-    return link
+    return urljoin(f"{target}/", link)
 
 
 async def robots(robo_url, r_total, sm_total, base_url, data, output):
