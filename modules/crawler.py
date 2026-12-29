@@ -3,6 +3,7 @@
 import asyncio
 import re
 import threading
+from urllib.parse import urlsplit
 
 import bs4
 import requests
@@ -222,7 +223,7 @@ async def internal_links(target, int_total, data, soup, output):
     print(f"{C}[*]{W} Extracting Internal Links", end="", flush=True)
 
     ext = tldextract.extract(target)
-    domain = ext.registered_domain
+    domain = ext.registered_domain or urlsplit(target).hostname
 
     links = soup.find_all("a")
     for link in links:
@@ -240,7 +241,7 @@ async def external_links(target, ext_total, data, soup, output):
     print(f"{C}[*]{W} Extracting External Links", end="", flush=True)
 
     ext = tldextract.extract(target)
-    domain = ext.registered_domain
+    domain = ext.registered_domain or urlsplit(target).hostname
 
     links = soup.find_all("a")
     for link in links:
