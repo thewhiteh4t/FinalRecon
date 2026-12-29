@@ -134,7 +134,7 @@ def subdomains(hostname, tout, output, data, conf_path):
                 print(f"{R}[-] {C}{name.ljust(15)}{W} : {error}")
     loop.close()
 
-    found = [item for item in found if item.endswith(hostname)]
+    found = [item for item in found if item == hostname or item.endswith(f".{hostname}")]
     valid = r"^[A-Za-z0-9._~()'!*:@,;+?-]*$"
     found = [item for item in found if match(valid, item)]
     found = set(found)
