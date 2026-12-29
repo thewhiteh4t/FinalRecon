@@ -32,7 +32,7 @@ async def get_whois(domain, server):
     raw_result = raw_resp.decode()
 
     if "No match for" in raw_result:
-        whois_result = None
+        raise ValueError(f"No match for {domain}")
 
     res_parts = raw_result.split(">>>", 1)
     whois_result["whois"] = res_parts[0]
